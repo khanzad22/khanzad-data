@@ -877,13 +877,18 @@
       border-radius: 20px;
       color: var(--muted);
     }
-    .sew { display:block; width:100%; max-width:340px; margin:0 auto 14px; direction:ltr; }
-    .sew .needle { animation: needle .45s ease-in-out infinite alternate; }
-    .sew .stitch { animation: stitch .9s linear infinite; }
-    .sew .spool { transform-origin:205px 18px; animation: spool 1.8s linear infinite; }
-    @keyframes needle { from { transform:translateY(-12px); } to { transform:translateY(3px); } }
-    @keyframes stitch { to { stroke-dashoffset:15; } }
+    .sew { display:block; width:100%; max-width:380px; margin:0 auto 14px; direction:ltr; }
+    .sew .needle { animation: needle .28s ease-in-out infinite alternate; }
+    .sew .stitch { animation: stitch .56s linear infinite; }
+    .sew .thread { animation: stitch 1.1s linear infinite; }
+    .sew .wheel { transform-origin:297px 92px; animation: spool 1.4s linear infinite; }
+    .sew .spark { animation: spark 1.8s ease-in-out infinite; }
+    .sew .s2 { animation-delay:.6s; }
+    .sew .s3 { animation-delay:1.2s; }
+    @keyframes needle { from { transform:translateY(-14px); } to { transform:translateY(3px); } }
+    @keyframes stitch { to { stroke-dashoffset:30; } }
     @keyframes spool { to { transform:rotate(360deg); } }
+    @keyframes spark { 0%,100% { opacity:.15; } 50% { opacity:1; } }
   </style>
 </head>
 <body>
@@ -1738,15 +1743,61 @@
             </div>
           </div>
 
-          <svg class="sew" viewBox="0 0 320 150" aria-label="مەکینەی دوورین">
-            <path d="M40 112V45q0-14 14-14h196q18 0 18 18v63h-34V66H104v18H76V66H70v46z" fill="#B0246A"/>
-            <circle cx="276" cy="62" r="17" fill="#C59B5F"/>
-            <g class="spool"><circle cx="205" cy="18" r="13" fill="#D99B9B"/><path d="M205 7v22M194 18h22" stroke="#B0246A" stroke-width="3"/></g>
-            <path d="M193 20L90 40V84" fill="none" stroke="#C59B5F" stroke-width="2"/>
-            <g class="needle"><rect x="87" y="80" width="6" height="18" fill="#7C686E"/><path d="M88 98h4l-2 18z" fill="#2A1B1F"/></g>
-            <rect x="22" y="126" width="278" height="12" rx="6" fill="#2A1B1F"/>
-            <rect x="10" y="115" width="300" height="11" rx="3" fill="#D99B9B"/>
-            <path class="stitch" d="M10 120.5H90" stroke="#B0246A" stroke-width="3" stroke-dasharray="9 6"/>
+          <div class="card-box" style="text-align:center;">
+            <div id="clock" dir="ltr" style="font-size:2rem;font-weight:800;color:#B0246A;font-variant-numeric:tabular-nums;">${clockText()}</div>
+          </div>
+          <svg class="sew" viewBox="0 0 340 220" aria-label="مەکینەی دوورین">
+            <defs>
+              <linearGradient id="swBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#EE85B5"/><stop offset=".45" stop-color="#C2397B"/><stop offset="1" stop-color="#8E1C55"/>
+              </linearGradient>
+              <linearGradient id="swGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#FBE7B0"/><stop offset="1" stop-color="#B8893C"/>
+              </linearGradient>
+              <linearGradient id="swSteel" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#8d8d96"/><stop offset=".5" stop-color="#f4f4f8"/><stop offset="1" stop-color="#77777f"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="340" height="220" rx="26" fill="#FDE7F1"/>
+            <ellipse cx="170" cy="200" rx="150" ry="9" fill="#8E1C55" opacity=".15"/>
+            <!-- spool -->
+            <rect x="222" y="22" width="4" height="30" fill="url(#swSteel)"/>
+            <rect x="211" y="24" width="26" height="24" rx="3" fill="#7B4FB5"/>
+            <path d="M211 30h26M211 36h26M211 42h26" stroke="#C9A8F0" stroke-width="2"/>
+            <rect x="207" y="20" width="34" height="5" rx="2.5" fill="url(#swGold)"/>
+            <rect x="207" y="47" width="34" height="5" rx="2.5" fill="url(#swGold)"/>
+            <!-- body -->
+            <path d="M54 68q4-18 34-17c50 4 110 0 160 1q42 2 44 40l4 76h-52l-5-58q-2-18-24-18h-99v26H54z" fill="url(#swBody)"/>
+            <path d="M70 61c55 6 120 0 176 2q28 2 34 22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".4"/>
+            <rect x="46" y="166" width="262" height="17" rx="8.5" fill="url(#swBody)"/>
+            <path d="M112 80q10-9 20 0t20 0t20 0t20 0t20 0" fill="none" stroke="url(#swGold)" stroke-width="2.5"/>
+            <circle cx="152" cy="80" r="5" fill="url(#swGold)"/>
+            <circle cx="262" cy="126" r="9" fill="url(#swGold)"/><circle cx="262" cy="126" r="3" fill="#8E1C55"/>
+            <circle cx="70" cy="80" r="6" fill="url(#swGold)"/>
+            <!-- hand wheel -->
+            <g class="wheel">
+              <circle cx="297" cy="92" r="27" fill="#2A1B1F"/>
+              <circle cx="297" cy="92" r="21" fill="none" stroke="url(#swGold)" stroke-width="4"/>
+              <path d="M297 71v42M276 92h42M282 77l30 30M312 77l-30 30" stroke="url(#swGold)" stroke-width="3"/>
+              <circle cx="297" cy="92" r="7" fill="url(#swGold)"/>
+            </g>
+            <!-- needle and thread -->
+            <path class="thread" d="M222 30Q150 26 84 66L76 108V120" fill="none" stroke="#7B4FB5" stroke-width="2" stroke-dasharray="7 3"/>
+            <g class="needle">
+              <rect x="73" y="102" width="7" height="34" fill="url(#swSteel)"/>
+              <path d="M74.5 136h4l-2 24z" fill="#55555e"/>
+            </g>
+            <rect x="86" y="116" width="4" height="40" fill="url(#swSteel)"/>
+            <path d="M68 156h28v4H68z" fill="#8d8d96"/>
+            <!-- fabric -->
+            <path d="M8 160h200q14 0 14 6H8z" fill="#8FD3D0"/>
+            <path class="stitch" d="M8 163H76" stroke="#7B4FB5" stroke-width="2.5" stroke-dasharray="9 6"/>
+            <rect x="30" y="183" width="290" height="14" rx="5" fill="#6B3F2A"/>
+            <g fill="#C2397B">
+              <path class="spark s1" d="M30 40l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/>
+              <path class="spark s2" d="M172 20l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+              <path class="spark s3" d="M318 32l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+            </g>
           </svg>
 
           ${state.isAdmin ? `<div class="card-box" style="text-align:center;font-weight:800;">👥 ئێستا لە ناو ئەپەکەدان: <span id="onlineCount">${state.online ?? '…'}</span></div>` : ''}
@@ -1920,6 +1971,16 @@
   }
   setInterval(heartbeat, 30000);
   document.addEventListener('visibilitychange', heartbeat);
+  function clockText() {
+    const d = new Date();
+    const h = d.getHours();
+    const p = n => String(n).padStart(2, '0');
+    return `🕒 ${h % 12 || 12}:${p(d.getMinutes())}:${p(d.getSeconds())} ${h < 12 ? 'AM' : 'PM'}`;
+  }
+  setInterval(() => {
+    const el = document.getElementById('clock');
+    if (el) el.textContent = clockText();
+  }, 1000);
   heartbeat();
 
   // Init
